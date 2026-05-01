@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'rooms',
     'messages.apps.MessagesConfig',
     'rest_framework',
+    'drf_spectacular',
 ]
 
 MIDDLEWARE = [
@@ -149,7 +150,8 @@ REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': (
         'rest_framework_simplejwt.authentication.JWTAuthentication',
         'rest_framework.authentication.SessionAuthentication'
-    )
+    ),
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
 }
 
 ASGI_APPLICATION = "chatapp.asgi.application"
@@ -162,3 +164,5 @@ CHANNEL_LAYERS = {
         },
     },
 }
+
+STATICFILES_DIRS = [BASE_DIR / 'static']

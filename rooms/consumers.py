@@ -65,6 +65,7 @@ class ChatConsumer(AsyncWebsocketConsumer):
             self.room_group_name,
             {
                 'type': 'chat_message',
+                'room_id': self.room_id,
                 'id': message_obj.id,
                 'message': message_obj.content,
                 'message_type': message_obj.message_type,

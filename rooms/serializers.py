@@ -19,6 +19,14 @@ class ChatRoomSerializer(serializers.ModelSerializer):
             other_user = obj.members.exclude(id=user.id).first()
             return other_user.get_full_name() if other_user else "Unknown"
 
+    def get_avatar(self, obj):
+        request = self.context.get('request')
+        if obj.room_type == 'private' and request:
+            other = obj.members.exclude(id=request.user.id).first()
+            if other and other.avatar:
+                return request.build_absolute_uri(other.avatar.url)
+        return None
+
     def create(self, validated_data):
         members = validated_data.pop('members', [])
         chat_room = ChatRoom.objects.create(**validated_data)
